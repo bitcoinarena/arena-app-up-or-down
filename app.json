@@ -28,6 +28,7 @@
     "plugin/btc-updown-v22.js",
     "plugin/btc-updown-v23.js",
     "plugin/btc-updown-v24.js", "plugin/btc-updown-v25.js",
-    "plugin/btc-updown-v26.js"
+    "plugin/btc-updown-v26.js",
+    "plugin/btc-updown-v27.js"
   ]
 }

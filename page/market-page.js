@@ -192,6 +192,27 @@ document.getElementById('arena-lobby').insertAdjacentHTML('afterend', '<div id="
     // seats asked for nothing)
     const ROUNDS_READ = new Set();
     async function inBatches(list, n, fn) { for (let i = 0; i < list.length; i += n) await Promise.all(list.slice(i, i + n).map(fn)); }
+    // A CANCEL MADE IN ANOTHER SESSION (bitcoin-arena kanban #3080, feedback #359): an order read back from the seats came back open, with
+    // Cancel, though its player had cancelled it in another tab or on another device - the cancel was kept only in that session's storage, and
+    // POST /cancel was the only answer that said so. Each seat now answers GET /cancel?entry=<id> { held, cancelled }: it holds the player's
+    // signed cancel, or a certified batch carried it. The order comes back cancelled on the rule the page's own cancel stands on (index.html
+    // market.cancel, kanban #3880): two hosts of the round say so (one when all its seats sit on one host), one host one vote, `held` counting
+    // as the POST's 202 "inNextBatch" does. A seat without the read (404, an older seat) or one that does not answer says nothing, so with
+    // none the order comes back as before. The round's seats are asked 4 at a time, the one holding the wallet's locks first, until enough said so.
+    const RESTORED_CANCEL_READ_MS = 5000;
+    const cancelHostOf = (n) => { try { const u = new URL(String(n).trim()); if (u.hostname) return u.hostname.toLowerCase().replace(/\.+$/, ''); } catch { /* not a URL */ } return String(n).replace(/\/+$/, ''); };
+    async function cancelledAtSeats(entryIdHex, nodes, first = null) {
+      const list = [...new Set([first, ...(nodes || [])].filter(Boolean).map((n) => String(n).replace(/\/+$/, '')))];
+      const need = Math.min(2, new Set(list.map(cancelHostOf)).size);
+      const said = new Set();
+      for (let i = 0; i < list.length && need > 0 && said.size < need; i += 4) {
+        await Promise.all(list.slice(i, i + 4).map((n) => fetch(n + '/cancel?entry=' + entryIdHex, { cache: 'no-store', signal: AbortSignal.timeout(RESTORED_CANCEL_READ_MS) })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((x) => { if (x && String(x.entry).toLowerCase() === entryIdHex && (x.cancelled === true || x.held === true)) said.add(cancelHostOf(n)); })
+          .catch(() => { /* says nothing */ })));
+      }
+      return need > 0 && said.size >= need;
+    }
     async function restoreOrdersFromSeats() {
       const G = window.ARENA_GAME;
       if (!G || !G.market || !ARENACLIENT.myOrdersFromEntries || !window.ARENA_CURVE) return;
@@ -266,8 +287,11 @@ document.getElementById('arena-lobby').insertAdjacentHTML('afterend', '<div id="
         }));
         const mine = ARENACLIENT.myOrdersFromEntries({ entries, keys });
         for (const m of mine) {
+          // one order after the other (kanban #3080): at most 4 reads of a round at once, as the rounds themselves
+          const cancelled = await cancelledAtSeats(String(m.entryIdHex).toLowerCase(), nodes, seat).catch(() => false);
           rememberPick(Object.assign(ARENACLIENT.pickRecord({ roundIdHex: r.id, entryIdHex: m.entryIdHex, pick: m.pick, round, nodes, confirmed: false }),
-            { stakeMsat: m.stakeMsat, order: { limitPrice: m.limitPrice, orderExpiryMs: m.orderExpiryMs, sessionKeyPkcs8: null, placedMs: Date.now(), index: m.orderIndex, restored: true } }));
+            { stakeMsat: m.stakeMsat, order: { limitPrice: m.limitPrice, orderExpiryMs: m.orderExpiryMs, sessionKeyPkcs8: null, placedMs: Date.now(), index: m.orderIndex, restored: true,
+              ...(cancelled ? { cancelled: true } : {}) } }));
           window.ARENA_RESTORED_ORDERS.push({ round: r.id, entry: m.entryIdHex, pick: m.pick, index: m.orderIndex });
           try { const k = 'arena.order.next.' + r.id; if ((Number(window.sessionStorage.getItem(k)) || 0) <= m.orderIndex) window.sessionStorage.setItem(k, String(m.orderIndex + 1)); } catch { /* this tab's only */ }
         }

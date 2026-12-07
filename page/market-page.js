@@ -20,7 +20,11 @@ document.getElementById('arena-lobby').insertAdjacentHTML('afterend', '<div id="
         const c = window.ARENA_PICK_CHOSEN;
         const all = readPicks().filter((x) => (p.order ? x.entryIdHex !== p.entryIdHex : x.roundIdHex !== p.roundIdHex));
         all.push(Object.assign({}, p, c && c.manifestHex ? { manifestHex: c.manifestHex } : {}));
-        window.sessionStorage.setItem(PICKS_KEY, JSON.stringify(all.slice(-50)));
+        // PLACED PICKS ARE NEVER PUSHED OUT BY RESTORED ONES (bitcoin-arena kanban #4387, audit attest a10-3-1): one seat named 64 made-up
+        // entries under the wallet's first order key and the last 50 picks were all of them - every order this tab placed, with its Cancel,
+        // Sell and result line, was gone. Past 50, the oldest restored picks go first, then the oldest of the rest.
+        while (all.length > 50) { const i = all.findIndex((x) => x.order && x.order.restored); all.splice(i >= 0 ? i : 0, 1); }
+        window.sessionStorage.setItem(PICKS_KEY, JSON.stringify(all));
       } catch { /* kept for this page only */ }
     }
     // a pick's market: the one this page pins, or the manifest the player confirmed (kept with the pick)
@@ -264,7 +268,10 @@ document.getElementById('arena-lobby').insertAdjacentHTML('afterend', '<div id="
           }
           ENTRIES_SEEN.add(r.id + id);
         }));
-        const mine = ARENACLIENT.myOrdersFromEntries({ entries, keys });
+        // ONE ORDER KEY IS ONE ORDER (kanban #4387): an order key this tab holds an order of in this round restores nothing, and of the
+        // entries one seat names under one key only the first is taken
+        const held = new Set(readPicks().filter((x) => x.roundIdHex === r.id && x.order).map((x) => Number(x.order.index)));
+        const mine = ARENACLIENT.myOrdersFromEntries({ entries, keys }).filter((m) => !held.has(Number(m.orderIndex)) && held.add(Number(m.orderIndex)));
         for (const m of mine) {
           rememberPick(Object.assign(ARENACLIENT.pickRecord({ roundIdHex: r.id, entryIdHex: m.entryIdHex, pick: m.pick, round, nodes, confirmed: false }),
             { stakeMsat: m.stakeMsat, order: { limitPrice: m.limitPrice, orderExpiryMs: m.orderExpiryMs, sessionKeyPkcs8: null, placedMs: Date.now(), index: m.orderIndex, restored: true } }));

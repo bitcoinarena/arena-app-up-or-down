@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: LicenseRef-Bitcoin-Arena-1.0 -->
+<!-- Up or Down, the hosted client (kanban #4414): built by tools/hosted-games/client.mjs. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Up or Down</title>
+<style>:root{color-scheme:dark;--bg:#0b0e13;--panel:#141922;--line:#2a3242;--dim:#8b95a5;--btc:#f7931a;--win:#2fd38a;--loss:#ff5d5d;--draw:#9aa7ff}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:#e6edf3;font:15px/1.45 system-ui,-apple-system,sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}
+h1{margin:0;font-size:22px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#1a2130;color:inherit}
+button:disabled{opacity:.45;cursor:default}
+#back{font-size:13px;padding:6px 12px;background:transparent;color:var(--dim)}
+.chip{font:700 12px/1 system-ui;padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+.chip.paid{color:var(--btc);border-color:#6b4310}.chip.free{color:var(--win);border-color:#1f5a43}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+#who{font-size:12px;color:var(--dim);overflow-wrap:anywhere}#clock{color:var(--dim);margin:6px 0 0}
+.moves,.sides{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.sides{grid-template-columns:repeat(2,1fr)}
+.moves button,.sides button{padding:18px 6px;font-size:17px}.moves button.mine,.sides button.mine{border-color:var(--btc);color:var(--btc)}
+.table{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}.table div{font-size:13px;color:var(--dim)}.table b{display:block;font-size:20px;color:#e6edf3;margin-top:4px}
+.verdict{text-align:center;font-size:22px;font-weight:700;margin:10px 0 0}.verdict.win{color:var(--win)}.verdict.loss{color:var(--loss)}.verdict.draw{color:var(--draw)}
+#price{font-size:28px;font-weight:700}#strike{color:var(--dim)}
+#say{color:var(--dim);margin:10px 0 0;white-space:pre-line}#say.bad{color:#ff8a80}</style>
+</head>
+<body>
+<main>
+<header><h1>Up or Down</h1><span id="stake" class="chip">…</span></header>
+<button id="back" type="button">Back to the lobby</button>
+<p id="who">Reading the market from its nodes …</p>
+<section class="card"><div id="price">–</div><div id="strike"></div><p id="clock"></p></section>
+<section class="card"><div class="sides"><button id="side-0" type="button">▲ Up</button><button id="side-1" type="button">▼ Down</button></div></section>
+<section class="card"><div class="table"><div>Your pick<b id="mine">–</b></div><div>Outcome<b id="outcome">–</b></div></div><p id="verdict" class="verdict"></p></section>
+<p id="say">Loading …</p>
+</main>
+<script src="/asset/d8832a9024b75d11e24016d15629b8b4f344977cabc9829a9ee51a24aaab3f61" integrity="sha256-2IMqkCS3XRHiQBbRVim4tPNEl3yryYKanuUaJKqrP2E="></script>
+<script src="/asset/182b1d4e4787263eb1b42bc86f8852ed85aec534ef9ff18a2b769ca1ef1e168d" integrity="sha256-GCsdTkeHJj6xtCvIb4hS7YWuxTTvn/GKK3acoe8eFo0="></script>
+<script src="/asset/b1a36e9bfb2bedb49c89b8a40a947db08d70f454c08e2fefe1c757b26fd0b8d5" integrity="sha256-saNum/sr7bScibikCpR9sI1w9FTAji/v4cdXsm/QuNU="></script>
+<script src="/asset/755d65233669bd1f748780655e17224df62ade83871576b9d4f5a995a06d604d" integrity="sha256-dV1lIzZpvR90h4BlXhciTfYq3oOHFXa51PWplaBtYE0="></script>
+</body>
+</html>

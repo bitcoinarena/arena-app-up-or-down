@@ -1,0 +1,42 @@
+{
+ "game": "btc-updown-15m",
+ "client": "cf8a2cbe5673204a44611b2221565070be02abe634ced05ae0ebc78ced507036",
+ "assets": [
+  {
+   "hash": "d8832a9024b75d11e24016d15629b8b4f344977cabc9829a9ee51a24aaab3f61",
+   "type": "js",
+   "size": 97437,
+   "file": "assets/d8832a9024b75d11e24016d15629b8b4f344977cabc9829a9ee51a24aaab3f61.js"
+  },
+  {
+   "hash": "39a9dc45b85806918ef497ecdfd5d881fea155daa05d1ae7eacea3073e09cbf1",
+   "type": "js",
+   "size": 2221132,
+   "file": "assets/39a9dc45b85806918ef497ecdfd5d881fea155daa05d1ae7eacea3073e09cbf1.js"
+  },
+  {
+   "hash": "3f44d463a4ba0f0403590275cdd28162fd41909120773e05f6dc48d2f06dbe9c",
+   "type": "js",
+   "size": 20863,
+   "file": "assets/3f44d463a4ba0f0403590275cdd28162fd41909120773e05f6dc48d2f06dbe9c.js"
+  },
+  {
+   "hash": "228e87327049089a94d3e30636631743fdd2abaaa605efc1c5c2a657f823895e",
+   "type": "js",
+   "size": 237373,
+   "file": "assets/228e87327049089a94d3e30636631743fdd2abaaa605efc1c5c2a657f823895e.js"
+  },
+  {
+   "hash": "aea86bf84a56c3a359c78dd2d63d3d4fbd1360dc670fe1c0649b8dc7a72700a9",
+   "type": "js",
+   "size": 45038,
+   "file": "assets/aea86bf84a56c3a359c78dd2d63d3d4fbd1360dc670fe1c0649b8dc7a72700a9.js"
+  },
+  {
+   "hash": "28eabc974cfa56300377db2cc70c7a158f3908453a22ff754954f3257c049327",
+   "type": "js",
+   "size": 29455,
+   "file": "assets/28eabc974cfa56300377db2cc70c7a158f3908453a22ff754954f3257c049327.js"
+  }
+ ]
+}

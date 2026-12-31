@@ -30,6 +30,13 @@
     "plugin/btc-updown-v24.js", "plugin/btc-updown-v25.js",
     "plugin/btc-updown-v26.js",
     "plugin/btc-updown-v27.js",
-    "plugin/btc-updown-v28.js"
+    "plugin/btc-updown-v28.js",
+    "plugin/btc-updown-v29.js",
+    "plugin/btc-updown-v30.js",
+    "plugin/btc-updown-v31.js",
+    "plugin/btc-updown-v32.js",
+    "plugin/btc-updown-v33.js",
+    "plugin/btc-updown-v34.js",
+    "plugin/btc-updown-v35.js"
   ]
 }
